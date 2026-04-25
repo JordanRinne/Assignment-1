@@ -1,10 +1,13 @@
+# a1.py
+#
+# Made By: Jordan Rinne
+# ICS 32 Sprint 2026
+# Assignment 1: File Explorer
 
 from pathlib import Path
-from shlex import split
 
 
 def create_file(user_input):
-
     if len(user_input) != 3 or user_input[1] != "-n":
         run_error()
         return None
@@ -20,7 +23,6 @@ def create_file(user_input):
 
 
 def delete_file(user_input):
-
     if len(user_input) != 1:
         run_error()
         return None
@@ -38,7 +40,6 @@ def delete_file(user_input):
 
 
 def read_file(user_input):
-
     if len(user_input) != 1:
         run_error()
         return None
@@ -65,10 +66,16 @@ def run_error():
 
 
 def run():
-
     ans = " "
-    while ans[0].lower() != "q":
-        ans = input('Enter a command (q to quit): ').split()
+    while True:
+        ans = input('Enter a command (Q to quit): ').split()
+
+        if not ans:
+            run_error()
+            continue
+
+        if ans[0].lower() == "q":
+            break
         if ans[0] == "C":
             create_file(ans[1:])
         elif ans[0] == "D":
@@ -80,8 +87,6 @@ def run():
     return None
 
 
-
 if __name__ == "__main__":
     run()
     print("Goodbye!")
-    
